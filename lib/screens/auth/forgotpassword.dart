@@ -10,46 +10,28 @@ class ForgotPasswordScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
-  // =========================
-  // CONTROLLER & FORM KEY
-  // =========================
+
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
-
-  // =========================
-  // STATE
-  // =========================
   bool _isLoading = false;
 
-  // =========================
-  // REGEX VALIDATION
-  // =========================
   final RegExp _emailRegex = RegExp(
     r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
   );
 
-  // =========================
-  // KIRIM KODE RESET
-  // =========================
   Future<void> _handleReset() async {
-    // Validasi input form
+
     if (!_formKey.currentState!.validate()) {
       return;
     }
 
     final email = _emailController.text.trim();
 
-    // =========================
-    // MULAI LOADING
-    // =========================
     setState(() {
       _isLoading = true;
     });
 
     try {
-      // =========================
-      // KIRIM KODE RESET
-      // =========================
       await AuthService().sendPasswordReset(email);
 
       debugPrint('==============================');
@@ -59,16 +41,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
       if (!mounted) return;
 
-      // =========================
-      // PESAN BERHASIL
-      // =========================
       _showMessage(
         'Kode reset telah dikirim ke email kamu.',
       );
 
-      // =========================
-      // PINDAH KE HALAMAN VERIFIKASI
-      // =========================
       Navigator.push(
         context,
         MaterialPageRoute(
@@ -78,9 +54,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
       );
     } catch (e) {
-      // =========================
-      // JIKA GAGAL
-      // =========================
       debugPrint('==============================');
       debugPrint('GAGAL MENGIRIM KODE RESET');
       debugPrint('Email: $email');
@@ -94,9 +67,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         isError: true,
       );
     } finally {
-      // =========================
-      // STOP LOADING
-      // =========================
+
       if (mounted) {
         setState(() {
           _isLoading = false;
@@ -105,9 +76,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     }
   }
 
-  // =========================
-  // SNACKBAR
-  // =========================
   void _showMessage(
     String message, {
     bool isError = false,
@@ -148,9 +116,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 
-  // =========================
-  // INPUT DECORATION
-  // =========================
   InputDecoration _inputDecoration() {
     return InputDecoration(
       hintText: 'Masukkan email kamu',
@@ -202,18 +167,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 
-  // =========================
-  // DISPOSE
-  // =========================
   @override
   void dispose() {
     _emailController.dispose();
     super.dispose();
   }
 
-  // =========================
-  // BUILD
-  // =========================
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -261,9 +220,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 8),
 
-                      // =========================
-                      // ICON
-                      // =========================
                       Center(
                         child: Container(
                           width: 76,
@@ -294,9 +250,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 24),
 
-                      // =========================
-                      // TITLE
-                      // =========================
                       const Text(
                         'Lupa Password? 🔐',
                         textAlign: TextAlign.center,
@@ -307,10 +260,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         ),
                       ),
                       const SizedBox(height: 10),
-
-                      // =========================
-                      // DESCRIPTION
-                      // =========================
                       const Text(
                         'Masukkan email akun Reelu kamu.\n'
                         'Kami akan mengirimkan kode reset ke email kamu.',
@@ -323,9 +272,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 28),
 
-                      // =========================
-                      // INFO BOX
-                      // =========================
                       Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
@@ -360,9 +306,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 24),
 
-                      // =========================
-                      // EMAIL LABEL
-                      // =========================
                       const Text(
                         'Email',
                         style: TextStyle(
@@ -373,9 +316,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 8),
 
-                      // =========================
-                      // EMAIL INPUT
-                      // =========================
                       TextFormField(
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
@@ -399,9 +339,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 24),
 
-                      // =========================
-                      // KIRIM KODE RESET
-                      // =========================
                       SizedBox(
                         height: 54,
                         child: ElevatedButton(
@@ -450,9 +387,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 24),
 
-                      // =========================
-                      // DIVIDER
-                      // =========================
                       Row(
                         children: [
                           const Expanded(
@@ -481,9 +415,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 18),
 
-                      // =========================
-                      // BACK TO LOGIN
-                      // =========================
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -510,9 +441,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: 8),
 
-                      // =========================
-                      // FOOTER
-                      // =========================
                       const Text(
                         '© 2026 Reelu',
                         textAlign: TextAlign.center,
