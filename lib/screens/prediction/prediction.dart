@@ -781,8 +781,19 @@ class _PredictionScreenState extends State<PredictionScreen> {
 
       final predictionData = {
         'user_id': user.id,
+
+        'ipk': _parseDouble(_ipkController.text),
+        'total_sks': _parseInt(_sksController.text),
+        'target_sks': _parseInt(_targetSksController.text),
+        'semester': _getSemesterNumber(),
+
+        'kehadiran': _parseDouble(_kehadiranController.text),
+        'mk_belum_lulus': _parseInt(_belumLulusController.text),
+        'mk_mengulang': _parseInt(_mengulangController.text),
+
         'status_lulus': status,
         'probabilitas': probability,
+        'rekomendasi': recommendation,
       };
 
       debugPrint(
