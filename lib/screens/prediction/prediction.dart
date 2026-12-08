@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../models/academicrecord.dart';
 import '../../services/academic.dart';
 import '../../services/auth.dart';
